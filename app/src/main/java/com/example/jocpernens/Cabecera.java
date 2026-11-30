@@ -55,4 +55,12 @@ public class Cabecera {
         // flecha: pantalla anterior
         pantalla.findViewById(R.id.btnAtras).setOnClickListener(v -> pantalla.finish());
     }
+
+    // LA PRIMAVERA, L'ESTIU... para los titulos y los errores
+    public static String articulo(String estacion) {
+        if (estacion.equals("PRIMAVERA")) return "LA PRIMAVERA";
+        if (estacion.equals("ESTIU")) return "L'ESTIU";
+        if (estacion.equals("TARDOR")) return "LA TARDOR";
+        return "L'HIVERN";
+    }
 }

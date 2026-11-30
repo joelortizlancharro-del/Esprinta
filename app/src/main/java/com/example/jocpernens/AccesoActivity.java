@@ -36,6 +36,6 @@ public class AccesoActivity extends AppCompatActivity {
     }
 
     private void mal() {
-        Toast.makeText(this, "NO ÉS CORRECTE", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.no_correcte, Toast.LENGTH_SHORT).show();
     }
 }

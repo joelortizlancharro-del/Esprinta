@@ -52,6 +52,11 @@
     <string name="dibuixa_aqui">DIBUIXA AQUÍ</string>
     <string name="cancons">CANÇONS</string>
     <string name="torna_a_provar">TORNA-HO A PROVAR</string>
+    <string name="error_estacio">NO ÉS DE %1$s. TORNA-HO A PROVAR!</string>
+    <string name="falta_algo">ENCARA FALTA ALGUNA COSA!</string>
+    <string name="imatge_desada">IMATGE DESADA!</string>
+    <string name="sonant">♪ %1$s</string>
+    <string name="no_correcte">NO ÉS CORRECTE</string>
 
     <!-- objetos -->
     <string name="obj_impermeable">IMPERMEABLE</string>

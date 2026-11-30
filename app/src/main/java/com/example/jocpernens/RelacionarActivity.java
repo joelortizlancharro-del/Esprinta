@@ -3,7 +3,11 @@ package com.example.jocpernens;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,6 +18,8 @@ import androidx.core.view.WindowInsetsCompat;
 public class RelacionarActivity extends AppCompatActivity {
 
     String estacion;
+    int tarjetaCorrecta;
+    boolean acertado = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,33 +33,56 @@ public class RelacionarActivity extends AppCompatActivity {
         });
 
         estacion = getIntent().getStringExtra("estacion");
-        Cabecera.poner(this, estacion, getString(R.string.on_es, articulo()));
+        Cabecera.poner(this, estacion, getString(R.string.on_es, Cabecera.articulo(estacion)));
 
-        // el simbolo grande de la estacion
+        // el simbolo grande y el paisaje que toca
         ImageView simbolo = findViewById(R.id.imgSimbolo);
         if (estacion.equals("PRIMAVERA")) {
             simbolo.setImageResource(R.drawable.ic_primavera);
             simbolo.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.estacion_primavera)));
+            tarjetaCorrecta = R.id.tarjetaJardin;
         } else if (estacion.equals("ESTIU")) {
             simbolo.setImageResource(R.drawable.ic_verano);
             simbolo.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.estacion_verano)));
-        } else if (estacion.equals("HIVERN")) {
+            tarjetaCorrecta = R.id.tarjetaPlaya;
+        } else if (estacion.equals("TARDOR")) {
+            tarjetaCorrecta = R.id.tarjetaBosque;
+        } else {
             simbolo.setImageResource(R.drawable.ic_invierno);
             simbolo.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.estacion_invierno)));
+            tarjetaCorrecta = R.id.tarjetaMontana;
         }
 
-        // cuando acaba va a la pantalla de molt be
+        findViewById(R.id.tarjetaPlaya).setOnClickListener(v -> tocar(v));
+        findViewById(R.id.tarjetaJardin).setOnClickListener(v -> tocar(v));
+        findViewById(R.id.tarjetaBosque).setOnClickListener(v -> tocar(v));
+        findViewById(R.id.tarjetaMontana).setOnClickListener(v -> tocar(v));
+
         findViewById(R.id.btnFet).setOnClickListener(v -> {
-            Intent intent = new Intent(this, FelicitacionActivity.class);
-            startActivity(intent);
+            if (acertado) {
+                startActivity(new Intent(this, FelicitacionActivity.class));
+            } else {
+                Toast.makeText(this, R.string.falta_algo, Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
-    // para el titulo: ON ES LA PRIMAVERA?, ON ES L'ESTIU?...
-    private String articulo() {
-        if (estacion.equals("PRIMAVERA")) return "LA PRIMAVERA";
-        if (estacion.equals("ESTIU")) return "L'ESTIU";
-        if (estacion.equals("TARDOR")) return "LA TARDOR";
-        return "L'HIVERN";
+    private void tocar(View tarjeta) {
+        if (tarjeta.getId() == tarjetaCorrecta) {
+            // si ya estaba puesta la quita, asi se puede corregir
+            acertado = !acertado;
+            if (acertado) {
+                tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_bien);
+                Toast.makeText(this, R.string.molt_be, Toast.LENGTH_SHORT).show();
+            } else {
+                tarjeta.setBackgroundResource(R.drawable.bg_tarjeta);
+            }
+        } else {
+            tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_mal);
+            Toast.makeText(this, getString(R.string.error_estacio, Cabecera.articulo(estacion)), Toast.LENGTH_SHORT).show();
+            // al segundo vuelve a estar normal
+            new Handler(Looper.getMainLooper()).postDelayed(() ->
+                    tarjeta.setBackgroundResource(R.drawable.bg_tarjeta), 1200);
+        }
     }
 }
