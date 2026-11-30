@@ -79,6 +79,11 @@
     <string name="obj_bosque">BOSC</string>
     <string name="obj_montana">MUNTANYA</string>
 
+    <!-- ayuda -->
+    <string name="ayuda_titulo">COM ES JUGA?</string>
+    <string name="ayuda_texto">TOCA UNA IMATGE PER POSAR-LA.\n\nSI LA TORNES A TOCAR, LA TREUS.\n\nSI T\'EQUIVOQUES, TORNA-HO A PROVAR!</string>
+    <string name="dacord">D\'ACORD</string>
+
     <!-- final -->
     <string name="molt_be">MOLT BÉ!</string>
     <string name="inici">INICI</string>

@@ -28,6 +28,8 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        findViewById(R.id.btnAyuda).setOnClickListener(v -> Cabecera.ayuda(this));
+
         findViewById(R.id.btnProfessorat).setOnClickListener(v -> {
             Intent intent = new Intent(this, AccesoActivity.class);
             startActivity(intent);

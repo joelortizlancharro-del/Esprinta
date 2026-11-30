@@ -1,14 +1,18 @@
 package com.example.jocpernens;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class PanelActivity extends AppCompatActivity {
+
+    SharedPreferences config;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,6 +25,29 @@ public class PanelActivity extends AppCompatActivity {
             return insets;
         });
 
+        config = getSharedPreferences("config", MODE_PRIVATE);
         findViewById(R.id.btnInicio).setOnClickListener(v -> finish());
+
+        prepararSwitch(R.id.swPrimavera, "PRIMAVERA");
+        prepararSwitch(R.id.swVerano, "ESTIU");
+        prepararSwitch(R.id.swOtono, "TARDOR");
+        prepararSwitch(R.id.swInvierno, "HIVERN");
+
+        prepararSwitch(R.id.swRelaciona, "RELACIONA");
+        prepararSwitch(R.id.swVestir, "VESTIR");
+        prepararSwitch(R.id.swCanciones, "CANCIONES");
+        prepararSwitch(R.id.swArbol, "ARBOL");
+        prepararSwitch(R.id.swMochila, "MOCHILA");
+    }
+
+    // carga como estaba y guarda cada vez que se cambia
+    private void prepararSwitch(int id, String clave) {
+        SwitchCompat sw = findViewById(id);
+        sw.setChecked(config.getBoolean(clave, true));
+        sw.setOnCheckedChangeListener((boton, activo) -> {
+            SharedPreferences.Editor editor = config.edit();
+            editor.putBoolean(clave, activo);
+            editor.apply();
+        });
     }
 }

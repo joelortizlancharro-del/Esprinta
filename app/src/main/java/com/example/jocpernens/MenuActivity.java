@@ -1,7 +1,9 @@
 package com.example.jocpernens;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
@@ -35,6 +37,25 @@ public class MenuActivity extends AppCompatActivity {
         findViewById(R.id.actCanciones).setOnClickListener(v -> abrir(CancionesActivity.class));
         findViewById(R.id.actArbol).setOnClickListener(v -> abrir(ArbolActivity.class));
         findViewById(R.id.actMochila).setOnClickListener(v -> abrir(MochilaActivity.class));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        SharedPreferences config = getSharedPreferences("config", MODE_PRIVATE);
+        mostrar(R.id.actRelaciona, config.getBoolean("RELACIONA", true));
+        mostrar(R.id.actVestir, config.getBoolean("VESTIR", true));
+        mostrar(R.id.actCanciones, config.getBoolean("CANCIONES", true));
+        mostrar(R.id.actArbol, config.getBoolean("ARBOL", true));
+        mostrar(R.id.actMochila, config.getBoolean("MOCHILA", true));
+    }
+
+    private void mostrar(int id, boolean activa) {
+        if (activa) {
+            findViewById(id).setVisibility(View.VISIBLE);
+        } else {
+            findViewById(id).setVisibility(View.GONE);
+        }
     }
 
     private void abrir(Class<?> pantalla) {

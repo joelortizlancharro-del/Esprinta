@@ -1,6 +1,7 @@
 package com.example.jocpernens;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -38,6 +39,25 @@ public class EstacionesActivity extends AppCompatActivity {
         findViewById(R.id.cardVerano).setOnClickListener(v -> abrirMenu("ESTIU"));
         findViewById(R.id.cardOtono).setOnClickListener(v -> abrirMenu("TARDOR"));
         findViewById(R.id.cardInvierno).setOnClickListener(v -> abrirMenu("HIVERN"));
+    }
+
+    // se mira cada vez que se vuelve a la pantalla por si el profe ha cambiado algo
+    @Override
+    protected void onResume() {
+        super.onResume();
+        SharedPreferences config = getSharedPreferences("config", MODE_PRIVATE);
+        mostrar(R.id.cardPrimavera, config.getBoolean("PRIMAVERA", true));
+        mostrar(R.id.cardVerano, config.getBoolean("ESTIU", true));
+        mostrar(R.id.cardOtono, config.getBoolean("TARDOR", true));
+        mostrar(R.id.cardInvierno, config.getBoolean("HIVERN", true));
+    }
+
+    private void mostrar(int id, boolean activa) {
+        if (activa) {
+            findViewById(id).setVisibility(View.VISIBLE);
+        } else {
+            findViewById(id).setVisibility(View.GONE);
+        }
     }
 
     private void abrirMenu(String estacion) {

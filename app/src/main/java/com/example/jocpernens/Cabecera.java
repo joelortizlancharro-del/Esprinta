@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 // la cabecera es igual en todas las pantallas de juego, asi no repetimos el codigo
@@ -54,6 +55,16 @@ public class Cabecera {
         });
         // flecha: pantalla anterior
         pantalla.findViewById(R.id.btnAtras).setOnClickListener(v -> pantalla.finish());
+        pantalla.findViewById(R.id.btnAyuda).setOnClickListener(v -> ayuda(pantalla));
+    }
+
+    // ventana que explica como se juega
+    public static void ayuda(AppCompatActivity pantalla) {
+        new AlertDialog.Builder(pantalla)
+                .setTitle(R.string.ayuda_titulo)
+                .setMessage(R.string.ayuda_texto)
+                .setPositiveButton(R.string.dacord, null)
+                .show();
     }
 
     // LA PRIMAVERA, L'ESTIU... para los titulos y los errores
