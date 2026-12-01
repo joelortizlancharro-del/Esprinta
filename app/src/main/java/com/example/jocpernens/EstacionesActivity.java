@@ -45,6 +45,7 @@ public class EstacionesActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        Sonidos.pararFondo();
         SharedPreferences config = getSharedPreferences("config", MODE_PRIVATE);
         mostrar(R.id.cardPrimavera, config.getBoolean("PRIMAVERA", true));
         mostrar(R.id.cardVerano, config.getBoolean("ESTIU", true));
