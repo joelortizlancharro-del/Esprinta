@@ -64,8 +64,14 @@ public class VestirActivity extends AppCompatActivity {
         btnNena.setOnClickListener(v -> elegir(true));
         btnNen.setOnClickListener(v -> elegir(false));
 
-        findViewById(R.id.btnDesar).setOnClickListener(v ->
-                Toast.makeText(this, R.string.imatge_desada, Toast.LENGTH_SHORT).show());
+        // guarda una imagen del cuerpo vestido
+        findViewById(R.id.btnDesar).setOnClickListener(v -> {
+            if (Archivos.guardarImagen(this, findViewById(R.id.zonaCuerpo), "vestir")) {
+                Archivos.marcarHecha(this, estacion, "VESTIR");
+                Sonidos.efecto(this, R.raw.sonido_bien);
+                Toast.makeText(this, R.string.imatge_desada, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     // cada vez que se toca pasa a la siguiente prenda, y despues de la ultima se queda vacia

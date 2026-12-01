@@ -37,6 +37,7 @@
 
             <!-- Cuerpo y encima las zonas donde va la ropa -->
             <FrameLayout
+                android:id="@+id/zonaCuerpo"
                 android:layout_width="210dp"
                 android:layout_height="370dp">
 
