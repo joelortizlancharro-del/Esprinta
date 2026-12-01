@@ -181,21 +181,10 @@
                 android:textSize="16sp" />
 
             <LinearLayout
+                android:id="@+id/listaDibujos"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <View
-                    android:layout_width="96dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_foto" />
-
-                <View
-                    android:layout_width="96dp"
-                    android:layout_height="72dp"
-                    android:layout_marginStart="10dp"
-                    android:background="@drawable/bg_foto" />
-            </LinearLayout>
+                android:orientation="horizontal" />
 
             <TextView
                 android:layout_width="wrap_content"

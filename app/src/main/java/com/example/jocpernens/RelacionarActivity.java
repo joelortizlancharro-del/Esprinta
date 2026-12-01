@@ -60,6 +60,8 @@ public class RelacionarActivity extends AppCompatActivity {
 
         findViewById(R.id.btnFet).setOnClickListener(v -> {
             if (acertado) {
+                // se guarda en el fichero que esta actividad ya esta hecha
+                Archivos.marcarHecha(this, estacion, "RELACIONA");
                 startActivity(new Intent(this, FelicitacionActivity.class));
             } else {
                 Toast.makeText(this, R.string.falta_algo, Toast.LENGTH_SHORT).show();
@@ -73,12 +75,14 @@ public class RelacionarActivity extends AppCompatActivity {
             acertado = !acertado;
             if (acertado) {
                 tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_bien);
+                Sonidos.efecto(this, R.raw.sonido_bien);
                 Toast.makeText(this, R.string.molt_be, Toast.LENGTH_SHORT).show();
             } else {
                 tarjeta.setBackgroundResource(R.drawable.bg_tarjeta);
             }
         } else {
             tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_mal);
+            Sonidos.efecto(this, R.raw.sonido_mal);
             Toast.makeText(this, getString(R.string.error_estacio, Cabecera.articulo(estacion)), Toast.LENGTH_SHORT).show();
             // al segundo vuelve a estar normal
             new Handler(Looper.getMainLooper()).postDelayed(() ->

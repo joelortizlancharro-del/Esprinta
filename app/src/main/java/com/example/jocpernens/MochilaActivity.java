@@ -72,6 +72,8 @@ public class MochilaActivity extends AppCompatActivity {
 
         findViewById(R.id.btnFet).setOnClickListener(v -> {
             if (dentroMochila.size() == correctas.size()) {
+                // se guarda en el fichero que esta actividad ya esta hecha
+                Archivos.marcarHecha(this, estacion, "MOCHILA");
                 startActivity(new Intent(this, FelicitacionActivity.class));
             } else {
                 Toast.makeText(this, R.string.falta_algo, Toast.LENGTH_SHORT).show();
@@ -89,11 +91,13 @@ public class MochilaActivity extends AppCompatActivity {
             } else {
                 dentroMochila.add(id);
                 tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_bien);
+                Sonidos.efecto(this, R.raw.sonido_bien);
                 Toast.makeText(this, R.string.molt_be, Toast.LENGTH_SHORT).show();
             }
             pintarMochila();
         } else {
             tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_mal);
+            Sonidos.efecto(this, R.raw.sonido_mal);
             Toast.makeText(this, getString(R.string.error_estacio, Cabecera.articulo(estacion)), Toast.LENGTH_SHORT).show();
             new Handler(Looper.getMainLooper()).postDelayed(() ->
                     tarjeta.setBackgroundResource(R.drawable.bg_tarjeta), 1200);

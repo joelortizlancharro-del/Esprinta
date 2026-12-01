@@ -48,6 +48,23 @@ public class MenuActivity extends AppCompatActivity {
         mostrar(R.id.actCanciones, config.getBoolean("CANCIONES", true));
         mostrar(R.id.actArbol, config.getBoolean("ARBOL", true));
         mostrar(R.id.actMochila, config.getBoolean("MOCHILA", true));
+
+        Sonidos.empezarFondo(this, Cabecera.musica(estacion));
+
+        // las actividades que ya estan hechas salen en verde (se lee del fichero)
+        marcar(R.id.actRelaciona, "RELACIONA");
+        marcar(R.id.actVestir, "VESTIR");
+        marcar(R.id.actCanciones, "CANCIONES");
+        marcar(R.id.actArbol, "ARBOL");
+        marcar(R.id.actMochila, "MOCHILA");
+    }
+
+    private void marcar(int id, String actividad) {
+        if (Archivos.estaHecha(this, estacion, actividad)) {
+            findViewById(id).setBackgroundResource(R.drawable.bg_tarjeta_bien);
+        } else {
+            findViewById(id).setBackgroundResource(R.drawable.bg_tarjeta);
+        }
     }
 
     private void mostrar(int id, boolean activa) {

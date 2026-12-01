@@ -60,6 +60,8 @@ public class ArbolActivity extends AppCompatActivity {
 
         findViewById(R.id.btnFet).setOnClickListener(v -> {
             if (decorado) {
+                // se guarda en el fichero que esta actividad ya esta hecha
+                Archivos.marcarHecha(this, estacion, "ARBOL");
                 startActivity(new Intent(this, FelicitacionActivity.class));
             } else {
                 Toast.makeText(this, R.string.falta_algo, Toast.LENGTH_SHORT).show();
@@ -73,6 +75,7 @@ public class ArbolActivity extends AppCompatActivity {
             if (decorado) {
                 tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_bien);
                 ponerDecoracion();
+                Sonidos.efecto(this, R.raw.sonido_bien);
                 Toast.makeText(this, R.string.molt_be, Toast.LENGTH_SHORT).show();
             } else {
                 tarjeta.setBackgroundResource(R.drawable.bg_tarjeta);
@@ -80,6 +83,7 @@ public class ArbolActivity extends AppCompatActivity {
             }
         } else {
             tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_mal);
+            Sonidos.efecto(this, R.raw.sonido_mal);
             Toast.makeText(this, getString(R.string.error_estacio, Cabecera.articulo(estacion)), Toast.LENGTH_SHORT).show();
             new Handler(Looper.getMainLooper()).postDelayed(() ->
                     tarjeta.setBackgroundResource(R.drawable.bg_tarjeta), 1200);
