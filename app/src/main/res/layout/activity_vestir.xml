@@ -17,17 +17,32 @@
         android:gravity="center"
         android:orientation="horizontal">
 
-        <!-- Que hay que hacer -->
-        <TextView
-            android:layout_width="190dp"
+        <!-- Armario: la ropa que se arrastra al cuerpo -->
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="24dp"
+            android:layout_marginEnd="16dp"
             android:background="@drawable/bg_tarjeta"
-            android:fontFamily="sans-serif-medium"
-            android:padding="18dp"
-            android:text="@string/instrucciones_vestir"
-            android:textColor="@color/texto_oscuro"
-            android:textSize="15sp" />
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="260dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="@string/instrucciones_vestir"
+                android:textColor="@color/texto_oscuro"
+                android:textSize="14sp" />
+
+            <GridLayout
+                android:id="@+id/armario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:columnCount="2" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -38,73 +53,73 @@
             <!-- Cuerpo y encima las zonas donde va la ropa -->
             <FrameLayout
                 android:id="@+id/zonaCuerpo"
-                android:layout_width="210dp"
-                android:layout_height="370dp">
+                android:layout_width="294dp"
+                android:layout_height="518dp">
 
                 <ImageView
                     android:id="@+id/imgCuerpo"
-                    android:layout_width="200dp"
-                    android:layout_height="347dp"
-                    android:layout_marginTop="16dp"
+                    android:layout_width="280dp"
+                    android:layout_height="486dp"
+                    android:layout_marginTop="22dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/cuerpo_nino" />
 
                 <ImageView
                     android:id="@+id/zonaTronco"
-                    android:layout_width="96dp"
-                    android:layout_height="111dp"
-                    android:layout_marginStart="52dp"
-                    android:layout_marginTop="116dp"
+                    android:layout_width="134dp"
+                    android:layout_height="155dp"
+                    android:layout_marginStart="73dp"
+                    android:layout_marginTop="162dp"
                     android:background="@drawable/bg_zona_vacia"
                     android:importantForAccessibility="no"
                     android:padding="2dp"
                     android:scaleType="centerCrop" />
                 <ImageView
                     android:id="@+id/zonaCabeza"
-                    android:layout_width="81dp"
-                    android:layout_height="53dp"
-                    android:layout_marginStart="59dp"
-                    android:layout_marginTop="3dp"
+                    android:layout_width="113dp"
+                    android:layout_height="74dp"
+                    android:layout_marginStart="83dp"
+                    android:layout_marginTop="4dp"
                     android:background="@drawable/bg_zona_vacia"
                     android:importantForAccessibility="no"
                     android:padding="2dp"
                     android:scaleType="centerCrop" />
                 <ImageView
                     android:id="@+id/zonaOjos"
-                    android:layout_width="74dp"
-                    android:layout_height="29dp"
-                    android:layout_marginStart="63dp"
-                    android:layout_marginTop="56dp"
+                    android:layout_width="104dp"
+                    android:layout_height="41dp"
+                    android:layout_marginStart="88dp"
+                    android:layout_marginTop="78dp"
                     android:background="@drawable/bg_zona_vacia"
                     android:importantForAccessibility="no"
                     android:padding="2dp"
                     android:scaleType="centerCrop" />
                 <ImageView
                     android:id="@+id/zonaCuello"
-                    android:layout_width="74dp"
-                    android:layout_height="37dp"
-                    android:layout_marginStart="63dp"
-                    android:layout_marginTop="99dp"
+                    android:layout_width="104dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="88dp"
+                    android:layout_marginTop="139dp"
                     android:background="@drawable/bg_zona_vacia"
                     android:importantForAccessibility="no"
                     android:padding="2dp"
                     android:scaleType="centerCrop" />
                 <ImageView
                     android:id="@+id/zonaManos"
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:layout_marginStart="145dp"
-                    android:layout_marginTop="177dp"
+                    android:layout_width="73dp"
+                    android:layout_height="73dp"
+                    android:layout_marginStart="203dp"
+                    android:layout_marginTop="248dp"
                     android:background="@drawable/bg_zona_vacia"
                     android:importantForAccessibility="no"
                     android:padding="2dp"
                     android:scaleType="centerCrop" />
                 <ImageView
                     android:id="@+id/zonaPies"
-                    android:layout_width="89dp"
-                    android:layout_height="47dp"
-                    android:layout_marginStart="55dp"
-                    android:layout_marginTop="324dp"
+                    android:layout_width="125dp"
+                    android:layout_height="66dp"
+                    android:layout_marginStart="77dp"
+                    android:layout_marginTop="454dp"
                     android:background="@drawable/bg_zona_vacia"
                     android:importantForAccessibility="no"
                     android:padding="2dp"
@@ -140,21 +155,32 @@
                     android:text="@string/nen"
                     android:textColor="@color/blanco" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnDesar"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_boton_verde"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center"
+                android:paddingStart="28dp"
+                android:paddingEnd="28dp"
+                android:paddingBottom="5dp"
+                android:text="@string/desar"
+                android:textColor="@color/blanco"
+                android:textSize="18sp" />
+
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/btnDesar"
+        <!-- Segundo armario al otro lado del cuerpo -->
+        <GridLayout
+            android:id="@+id/armario2"
             android:layout_width="wrap_content"
-            android:layout_height="56dp"
-            android:layout_marginStart="24dp"
-            android:background="@drawable/bg_boton_verde"
-            android:fontFamily="sans-serif-black"
-            android:gravity="center"
-            android:paddingStart="28dp"
-            android:paddingEnd="28dp"
-            android:paddingBottom="5dp"
-            android:text="@string/desar"
-            android:textColor="@color/blanco"
-            android:textSize="18sp" />
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/bg_tarjeta"
+            android:columnCount="2"
+            android:padding="14dp" />
     </LinearLayout>
 </LinearLayout>
