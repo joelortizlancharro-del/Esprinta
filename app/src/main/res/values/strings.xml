@@ -44,7 +44,7 @@
     <string name="escolta_dibuixa">ESCOLTA I DIBUIXA</string>
     <string name="decora_arbre">DECORA L\'ARBRE</string>
     <string name="que_portes">QUÈ PORTES A LA MOTXILLA?</string>
-    <string name="instrucciones_vestir">TOCA EL COS PER POSAR LA ROBA.\n\nTOCA UN ALTRE COP PER CANVIAR-LA O TREURE-LA.</string>
+    <string name="instrucciones_vestir">ARROSSEGA LA ROBA AL SEU LLOC DEL COS.\nTOCA-LA PER TREURE-LA.</string>
     <string name="nena">NENA</string>
     <string name="nen">NEN</string>
     <string name="desar">DESAR</string>
@@ -56,6 +56,10 @@
     <string name="falta_algo">ENCARA FALTA ALGUNA COSA!</string>
     <string name="imatge_desada">IMATGE DESADA!</string>
     <string name="sonant">♪ %1$s</string>
+    <string name="aqui_no">AQUÍ NO VA. TORNA-HO A PROVAR!</string>
+    <string name="goma">GOMA</string>
+    <string name="desfer">DESFER</string>
+    <string name="esborrar">ESBORRAR TOT</string>
     <string name="no_correcte">NO ÉS CORRECTE</string>
 
     <!-- objetos -->

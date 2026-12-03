@@ -111,6 +111,146 @@
                     android:textSize="22sp" />
             </FrameLayout>
 
+            <!-- Pinzells: gruix, goma, desfer i esborrar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/grosor1"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_pastilla">
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_circulo"
+                        android:backgroundTint="@color/texto_oscuro" />
+                </FrameLayout>
+                <FrameLayout
+                    android:id="@+id/grosor2"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_pastilla">
+                    <View
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_circulo"
+                        android:backgroundTint="@color/texto_oscuro" />
+                </FrameLayout>
+                <FrameLayout
+                    android:id="@+id/grosor3"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_pastilla">
+                    <View
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_circulo"
+                        android:backgroundTint="@color/texto_oscuro" />
+                </FrameLayout>
+                <TextView
+                    android:id="@+id/btnPincel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_pastilla"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="✎"
+                    android:textColor="@color/texto_oscuro"
+                    android:textSize="20sp" />
+                <TextView
+                    android:id="@+id/btnLinea"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_pastilla"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="╱"
+                    android:textColor="@color/texto_oscuro"
+                    android:textSize="20sp" />
+                <TextView
+                    android:id="@+id/btnCirculo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_pastilla"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="○"
+                    android:textColor="@color/texto_oscuro"
+                    android:textSize="20sp" />
+                <TextView
+                    android:id="@+id/btnCuadrado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_pastilla"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="□"
+                    android:textColor="@color/texto_oscuro"
+                    android:textSize="20sp" />
+                <TextView
+                    android:id="@+id/btnGoma"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_pastilla"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="@string/goma"
+                    android:textColor="@color/texto_oscuro"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/btnDesfer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_pastilla"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="@string/desfer"
+                    android:textColor="@color/texto_oscuro"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/btnEsborrar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_pastilla"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="@string/esborrar"
+                    android:textColor="@color/texto_oscuro"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
             <!-- Colores y boton desar -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -175,6 +315,34 @@
                     android:layout_marginEnd="10dp"
                     android:background="@drawable/bg_circulo"
                     android:backgroundTint="#1E2A3A" />
+                <View
+                    android:id="@+id/color8"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_circulo"
+                    android:backgroundTint="#F48FB1" />
+                <View
+                    android:id="@+id/color9"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_circulo"
+                    android:backgroundTint="#80DEEA" />
+                <View
+                    android:id="@+id/color10"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_circulo"
+                    android:backgroundTint="#AED581" />
+                <View
+                    android:id="@+id/color11"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_circulo"
+                    android:backgroundTint="#9E9E9E" />
 
                 <View
                     android:layout_width="0dp"

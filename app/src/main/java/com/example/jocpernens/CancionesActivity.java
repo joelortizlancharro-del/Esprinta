@@ -74,11 +74,25 @@ public class CancionesActivity extends AppCompatActivity {
 
         // cada circulo cambia el color del pincel
         int[] colores = {R.id.color0, R.id.color1, R.id.color2, R.id.color3,
-                R.id.color4, R.id.color5, R.id.color6, R.id.color7};
+                R.id.color4, R.id.color5, R.id.color6, R.id.color7,
+                R.id.color8, R.id.color9, R.id.color10, R.id.color11};
         for (int id : colores) {
             findViewById(id).setOnClickListener(v ->
                     pizarra.setColor(v.getBackgroundTintList().getDefaultColor()));
         }
+
+        // pinzells de tres gruixos, goma, desfer y borrar todo
+        findViewById(R.id.grosor1).setOnClickListener(v -> pizarra.setGrosor(8));
+        findViewById(R.id.grosor2).setOnClickListener(v -> pizarra.setGrosor(18));
+        findViewById(R.id.grosor3).setOnClickListener(v -> pizarra.setGrosor(36));
+        // formas: pincel normal, linea, circulo y cuadrado
+        findViewById(R.id.btnPincel).setOnClickListener(v -> pizarra.setForma("PINCEL"));
+        findViewById(R.id.btnLinea).setOnClickListener(v -> pizarra.setForma("LINEA"));
+        findViewById(R.id.btnCirculo).setOnClickListener(v -> pizarra.setForma("CIRCULO"));
+        findViewById(R.id.btnCuadrado).setOnClickListener(v -> pizarra.setForma("CUADRADO"));
+        findViewById(R.id.btnGoma).setOnClickListener(v -> pizarra.setGoma());
+        findViewById(R.id.btnDesfer).setOnClickListener(v -> pizarra.deshacer());
+        findViewById(R.id.btnEsborrar).setOnClickListener(v -> pizarra.borrarTodo());
 
         // guarda el dibujo en un fichero png
         findViewById(R.id.btnDesar).setOnClickListener(v -> {
