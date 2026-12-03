@@ -45,6 +45,12 @@
     <string name="decora_arbre">DECORA L\'ARBRE</string>
     <string name="que_portes">QUÈ PORTES A LA MOTXILLA?</string>
     <string name="instrucciones_vestir">ARROSSEGA LA ROBA AL SEU LLOC DEL COS.\nTOCA-LA PER TREURE-LA.</string>
+    <string name="pista_roba_estacio">%1$s VA MILLOR EN UNA ALTRA ESTACIÓ. LA POTS CANVIAR!</string>
+    <string name="roba_samarreta">SAMARRETA</string>
+    <string name="revisa_roba_estacio">HI HA ROBA D\'UNA ALTRA ESTACIÓ. CANVIA LA QUE TÉ LA VORA VERMELLA!</string>
+    <string name="roba_pantalons_curts">PANTALONS CURTS</string>
+    <string name="roba_pantalons_llargs">PANTALONS LLARGS</string>
+    <string name="roba_sabates">SABATES</string>
     <string name="nena">NENA</string>
     <string name="nen">NEN</string>
     <string name="desar">DESAR</string>
