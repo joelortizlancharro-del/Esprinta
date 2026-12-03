@@ -47,11 +47,12 @@ public class PanelActivity extends AppCompatActivity {
 
         // volumen de 0 a 10
         SeekBar barra = findViewById(R.id.barraVolumen);
-        barra.setProgress(config.getInt("VOLUMEN", 7));
+        barra.setProgress(config.getInt("VOLUMEN", 10));
         barra.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 config.edit().putInt("VOLUMEN", progress).apply();
+                Sonidos.actualizarVolumen(PanelActivity.this);
             }
 
             @Override
@@ -60,6 +61,8 @@ public class PanelActivity extends AppCompatActivity {
 
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
+                // suena un ding para probar como de alto esta
+                Sonidos.efecto(PanelActivity.this, R.raw.sonido_bien);
             }
         });
 

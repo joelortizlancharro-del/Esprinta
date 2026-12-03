@@ -2,6 +2,7 @@ package com.example.jocpernens;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.media.AudioManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -40,6 +41,9 @@ public class Cabecera {
             nombre = R.string.hivern;
             musica = R.raw.musica_hivern;
         }
+
+        // los botones de volumen de la tablet suben la musica del juego
+        pantalla.setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
         pantalla.findViewById(R.id.cabecera).setBackgroundColor(pantalla.getColor(color));
         pantalla.findViewById(R.id.main).setBackgroundColor(pantalla.getColor(fondo));

@@ -70,8 +70,14 @@ public class Sonidos {
         config.edit().putBoolean("MUSICA", !musicaActiva(c)).apply();
     }
 
+    // cuando el profe mueve la barra el volumen cambia en el momento
+    public static void actualizarVolumen(Context c) {
+        if (fondo != null) fondo.setVolume(volumen(c), volumen(c));
+        if (cancion != null) cancion.setVolume(volumen(c), volumen(c));
+    }
+
     static float volumen(Context c) {
-        int v = c.getSharedPreferences("config", Context.MODE_PRIVATE).getInt("VOLUMEN", 7);
+        int v = c.getSharedPreferences("config", Context.MODE_PRIVATE).getInt("VOLUMEN", 10);
         return v / 10f;
     }
 }
