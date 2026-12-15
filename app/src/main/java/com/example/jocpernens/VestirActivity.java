@@ -17,20 +17,27 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class VestirActivity extends AppCompatActivity {
 
-    String estacion;
+    Estacion estacion;
     ImageView imgCuerpo;
     TextView btnNena, btnNen;
 
-    // zonas del cuerpo: 0 cabeza, 1 ojos, 2 cuello, 3 tronco, 4 manos, 5 pies
-    ImageView[] zonas = new ImageView[6];
+    // las zonas del cuerpo, en el mismo orden que el enum ZonaCuerpo
+    ImageView[] zonas = new ImageView[ZonaCuerpo.values().length];
 
-    // la ropa del armario y a que zona va cada prenda
-    int[] ropa = {R.drawable.foto_gorro, R.drawable.foto_gorra, R.drawable.foto_gafas,
-            R.drawable.foto_bufanda, R.drawable.foto_abrigo, R.drawable.foto_impermeable,
-            R.drawable.foto_guantes, R.drawable.foto_botas, R.drawable.foto_sandalias};
-    int[] zonaDeRopa = {0, 0, 1, 2, 3, 3, 4, 5, 5};
+    // la ropa del armario, cada prenda con la zona del cuerpo donde va
+    Prenda[] ropa = {
+            new Prenda(R.drawable.foto_gorro, ZonaCuerpo.CABEZA),
+            new Prenda(R.drawable.foto_gorra, ZonaCuerpo.CABEZA),
+            new Prenda(R.drawable.foto_gafas, ZonaCuerpo.OJOS),
+            new Prenda(R.drawable.foto_bufanda, ZonaCuerpo.CUELLO),
+            new Prenda(R.drawable.foto_abrigo, ZonaCuerpo.TRONCO),
+            new Prenda(R.drawable.foto_impermeable, ZonaCuerpo.TRONCO),
+            new Prenda(R.drawable.foto_guantes, ZonaCuerpo.MANOS),
+            new Prenda(R.drawable.foto_botas, ZonaCuerpo.PIES),
+            new Prenda(R.drawable.foto_sandalias, ZonaCuerpo.PIES)
+    };
     // las fotos del armario y que prenda hay puesta en cada zona (-1 = nada)
-    ImageView[] fotos = new ImageView[9];
+    ImageView[] fotos = new ImageView[ropa.length];
     int[] puesta = {-1, -1, -1, -1, -1, -1};
 
     @Override
@@ -44,7 +51,7 @@ public class VestirActivity extends AppCompatActivity {
             return insets;
         });
 
-        estacion = getIntent().getStringExtra("estacion");
+        estacion = Estacion.valueOf(getIntent().getStringExtra("estacion"));
         Cabecera.poner(this, estacion, getString(R.string.vesteix_cos));
 
         imgCuerpo = findViewById(R.id.imgCuerpo);
@@ -92,7 +99,7 @@ public class VestirActivity extends AppCompatActivity {
             int prenda = i;
             ImageView foto = new ImageView(this);
             fotos[i] = foto;
-            foto.setImageResource(ropa[i]);
+            foto.setImageResource(ropa[i].foto);
             foto.setScaleType(ImageView.ScaleType.CENTER_CROP);
             foto.setBackgroundResource(R.drawable.bg_foto);
             foto.setClipToOutline(true);
@@ -124,12 +131,12 @@ public class VestirActivity extends AppCompatActivity {
     private boolean soltar(int zona, DragEvent event) {
         if (event.getAction() == DragEvent.ACTION_DROP) {
             int prenda = (int) event.getLocalState();
-            if (zonaDeRopa[prenda] == zona) {
+            if (ropa[prenda].vaEn(ZonaCuerpo.values()[zona])) {
                 // si ya habia otra prenda, vuelve al armario
                 if (puesta[zona] != -1) {
                     fotos[puesta[zona]].setVisibility(View.VISIBLE);
                 }
-                zonas[zona].setImageResource(ropa[prenda]);
+                zonas[zona].setImageResource(ropa[prenda].foto);
                 zonas[zona].setBackgroundResource(R.drawable.bg_pastilla);
                 puesta[zona] = prenda;
                 // la foto desaparece del armario porque ya esta puesta
