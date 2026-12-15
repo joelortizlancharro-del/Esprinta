@@ -25,6 +25,7 @@ public class Pizarra extends View {
     float inicioX, inicioY;
     Paint pincel = new Paint();
 
+    // constructor para crearla desde codigo
     public Pizarra(Context context) {
         super(context);
         pincel.setStyle(Paint.Style.STROKE);
@@ -33,15 +34,18 @@ public class Pizarra extends View {
         pincel.setAntiAlias(true);
     }
 
+    // color del pincel, tambien quita la goma
     public void setColor(int color) {
         colorActual = color;
         goma = false;
     }
 
+    // grueso de la linea
     public void setGrosor(float grosor) {
         grosorActual = grosor;
     }
 
+    // PINCEL, LINEA, CIRCULO o CUADRADO
     public void setForma(String f) {
         forma = f;
     }
@@ -62,6 +66,7 @@ public class Pizarra extends View {
         }
     }
 
+    // deja la pizarra en blanco
     public void borrarTodo() {
         trazos.clear();
         colores.clear();
@@ -69,6 +74,7 @@ public class Pizarra extends View {
         invalidate();
     }
 
+    // para no guardar un dibujo vacio
     public boolean estaVacia() {
         return trazos.isEmpty();
     }

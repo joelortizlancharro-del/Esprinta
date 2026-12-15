@@ -15,6 +15,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// VESTEIX EL COS: el nen arrastra la ropa del armario a su sitio del cuerpo.
+// se guarda la partida para seguir donde lo dejo
 public class VestirActivity extends AppCompatActivity {
 
     Estacion estacion;

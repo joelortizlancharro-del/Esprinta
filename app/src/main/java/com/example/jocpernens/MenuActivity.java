@@ -12,6 +12,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// menu de una estacion con las 5 actividades.
+// las que ya estan hechas salen con el borde verde
 public class MenuActivity extends AppCompatActivity {
 
     Estacion estacion;
@@ -59,6 +61,7 @@ public class MenuActivity extends AppCompatActivity {
         marcar(R.id.actMochila, "MOCHILA");
     }
 
+    // borde verde si la actividad ya esta hecha
     private void marcar(int id, String actividad) {
         if (Archivos.estaHecha(this, estacion, actividad)) {
             findViewById(id).setBackgroundResource(R.drawable.bg_tarjeta_bien);
@@ -67,6 +70,7 @@ public class MenuActivity extends AppCompatActivity {
         }
     }
 
+    // esconde la actividad si el profe la ha quitado
     private void mostrar(int id, boolean activa) {
         if (activa) {
             findViewById(id).setVisibility(View.VISIBLE);
@@ -75,6 +79,7 @@ public class MenuActivity extends AppCompatActivity {
         }
     }
 
+    // abre una actividad pasando la estacion
     private void abrir(Class<?> pantalla) {
         Intent intent = new Intent(this, pantalla);
         intent.putExtra("estacion", estacion.name());

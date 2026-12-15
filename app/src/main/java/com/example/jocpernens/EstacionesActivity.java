@@ -12,6 +12,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// pantalla para elegir estacion. Solo salen las que el profe tiene activadas
 public class EstacionesActivity extends AppCompatActivity {
 
     @Override
@@ -53,6 +54,7 @@ public class EstacionesActivity extends AppCompatActivity {
         mostrar(R.id.cardInvierno, config.getBoolean(Estacion.HIVERN.name(), true));
     }
 
+    // esconde la tarjeta si el profe ha quitado la estacion
     private void mostrar(int id, boolean activa) {
         if (activa) {
             findViewById(id).setVisibility(View.VISIBLE);
@@ -61,6 +63,7 @@ public class EstacionesActivity extends AppCompatActivity {
         }
     }
 
+    // abre el menu pasando el nombre de la estacion
     private void abrirMenu(Estacion estacion) {
         Intent intent = new Intent(this, MenuActivity.class);
         intent.putExtra("estacion", estacion.name());

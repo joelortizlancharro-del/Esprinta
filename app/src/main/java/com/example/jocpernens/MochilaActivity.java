@@ -17,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 
+// MOTXILLA: el nen mete en la mochila lo que se lleva en esta estacion
 public class MochilaActivity extends AppCompatActivity {
 
     Estacion estacion;
@@ -72,6 +73,7 @@ public class MochilaActivity extends AppCompatActivity {
         });
     }
 
+    // si es correcta la mete o la saca de la mochila, si no avisa del error
     private void tocar(View tarjeta) {
         int id = tarjeta.getId();
         if (correctas.contains(id)) {
@@ -114,6 +116,7 @@ public class MochilaActivity extends AppCompatActivity {
         }
     }
 
+    // busca la foto de una tarjeta (tarjetas y fotos van en el mismo orden)
     private int fotoDe(int idTarjeta) {
         for (int i = 0; i < tarjetas.length; i++) {
             if (tarjetas[i] == idTarjeta) return fotos[i];

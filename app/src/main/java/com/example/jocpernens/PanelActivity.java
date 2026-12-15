@@ -19,6 +19,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.io.File;
 
+// panel del profe: activar estaciones y actividades, volumen,
+// ver los dibujos guardados y el progreso, y borrar el progreso
 public class PanelActivity extends AppCompatActivity {
 
     SharedPreferences config;

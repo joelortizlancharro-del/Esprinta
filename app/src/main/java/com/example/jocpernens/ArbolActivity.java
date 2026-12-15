@@ -15,6 +15,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// L'ARBRE: el nen toca lo que tiene el arbol en esta estacion
+// (flores, hojas verdes, hojas marrones o nieve) y el arbol se decora
 public class ArbolActivity extends AppCompatActivity {
 
     Estacion estacion;
@@ -53,6 +55,7 @@ public class ArbolActivity extends AppCompatActivity {
         });
     }
 
+    // mira si la tarjeta tocada es la de esta estacion
     private void tocar(View tarjeta) {
         if (tarjeta.getTag().equals(estacion.name())) {
             decorado = !decorado;

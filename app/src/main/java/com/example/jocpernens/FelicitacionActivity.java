@@ -9,6 +9,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// pantalla de "molt be" que sale al acabar una actividad
 public class FelicitacionActivity extends AppCompatActivity {
 
     @Override

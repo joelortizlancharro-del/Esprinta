@@ -11,6 +11,7 @@ public class Prenda {
     final int foto;
     final ZonaCuerpo zona;
 
+    // foto de la prenda y zona donde va
     public Prenda(int foto, ZonaCuerpo zona) {
         this.foto = foto;
         this.zona = zona;

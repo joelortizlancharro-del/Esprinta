@@ -13,6 +13,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// CANÇONS I DIBUIX: escucha una de las 3 canciones de la estacion
+// y mientras dibuja en la pizarra
 public class CancionesActivity extends AppCompatActivity {
 
     Estacion estacion;

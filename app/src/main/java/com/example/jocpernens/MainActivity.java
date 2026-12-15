@@ -9,6 +9,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// pantalla de inicio: JUGAR para el nen y el boton del profe
 public class MainActivity extends AppCompatActivity {
 
     @Override

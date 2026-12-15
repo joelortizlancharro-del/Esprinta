@@ -15,6 +15,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// RELACIONA: sale el simbolo de la estacion y el nen toca el paisaje que va
 public class RelacionarActivity extends AppCompatActivity {
 
     Estacion estacion;
@@ -56,6 +57,7 @@ public class RelacionarActivity extends AppCompatActivity {
         });
     }
 
+    // mira si el paisaje tocado es el de esta estacion
     private void tocar(View tarjeta) {
         if (tarjeta.getTag().equals(estacion.name())) {
             // si ya estaba puesta la quita, asi se puede corregir

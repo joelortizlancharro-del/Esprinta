@@ -57,6 +57,7 @@ public class Archivos {
         }
     }
 
+    // true si esa actividad de esa estacion ya se ha hecho
     public static boolean estaHecha(Context c, Estacion estacion, String actividad) {
         return leerProgreso(c).contains(estacion.name() + "-" + actividad);
     }
@@ -97,6 +98,7 @@ public class Archivos {
         }
     }
 
+    // nombre del fichero de la partida, ej: partida_HIVERN_VESTIR.txt
     private static String nombrePartida(Estacion estacion, String actividad) {
         return "partida_" + estacion.name() + "_" + actividad + ".txt";
     }
@@ -110,6 +112,7 @@ public class Archivos {
         }
     }
 
+    // lee todas las lineas de progreso.txt (si no existe, lista vacia)
     static ArrayList<String> leerProgreso(Context c) {
         ArrayList<String> lineas = new ArrayList<>();
         try {
