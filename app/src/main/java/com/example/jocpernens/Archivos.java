@@ -61,6 +61,55 @@ public class Archivos {
         return leerProgreso(c).contains(estacion.name() + "-" + actividad);
     }
 
+    // cuantas actividades de una estacion estan hechas (de 0 a 5)
+    public static int contarHechas(Context c, Estacion estacion) {
+        // se cuentan las actividades, no las lineas, por si alguna esta repetida
+        String[] actividades = {"RELACIONA", "VESTIR", "CANCIONES", "ARBOL", "MOCHILA"};
+        int hechas = 0;
+        for (String actividad : actividades) {
+            if (estaHecha(c, estacion, actividad)) hechas++;
+        }
+        return hechas;
+    }
+
+    // guarda como esta una actividad a medias, para seguir donde se dejo
+    // (un fichero por estacion y actividad, ej: partida_HIVERN_VESTIR.txt)
+    public static void guardarPartida(Context c, Estacion estacion, String actividad, String datos) {
+        try {
+            FileOutputStream fos = c.openFileOutput(nombrePartida(estacion, actividad), Context.MODE_PRIVATE);
+            fos.write(datos.getBytes());
+            fos.close();
+        } catch (IOException e) {
+            // si falla solo se pierde la partida a medias
+        }
+    }
+
+    // devuelve lo guardado o null si no habia partida
+    public static String leerPartida(Context c, Estacion estacion, String actividad) {
+        try {
+            FileInputStream fis = c.openFileInput(nombrePartida(estacion, actividad));
+            BufferedReader br = new BufferedReader(new InputStreamReader(fis));
+            String datos = br.readLine();
+            br.close();
+            return datos;
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    private static String nombrePartida(Estacion estacion, String actividad) {
+        return "partida_" + estacion.name() + "_" + actividad + ".txt";
+    }
+
+    // el profe empieza de cero: borra el progreso y las partidas a medias
+    // (los dibujos no, esos se quedan)
+    public static void borrarProgreso(Context c) {
+        c.deleteFile(PROGRESO);
+        for (String nombre : c.fileList()) {
+            if (nombre.startsWith("partida_")) c.deleteFile(nombre);
+        }
+    }
+
     static ArrayList<String> leerProgreso(Context c) {
         ArrayList<String> lineas = new ArrayList<>();
         try {

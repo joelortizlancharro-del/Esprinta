@@ -6,8 +6,11 @@ import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.graphics.Insets;
@@ -67,6 +70,30 @@ public class PanelActivity extends AppCompatActivity {
         });
 
         mostrarDibujos();
+        mostrarProgreso();
+
+        // pregunta antes de borrar, por si se toca sin querer
+        findViewById(R.id.btnBorrarProgreso).setOnClickListener(v ->
+                new AlertDialog.Builder(this)
+                        .setMessage(R.string.esborrar_pregunta)
+                        .setPositiveButton(R.string.si_esborrar, (dialogo, boton) -> {
+                            Archivos.borrarProgreso(this);
+                            mostrarProgreso();
+                            Toast.makeText(this, R.string.progres_esborrat, Toast.LENGTH_SHORT).show();
+                        })
+                        .setNegativeButton(R.string.cancelar, null)
+                        .show());
+    }
+
+    // cuantas actividades lleva hechas cada estacion (se lee de progreso.txt)
+    private void mostrarProgreso() {
+        String texto = "";
+        for (Estacion e : Estacion.values()) {
+            if (!texto.isEmpty()) texto += "\n";
+            texto += getString(R.string.progres_estacio, getString(e.nombre), Archivos.contarHechas(this, e));
+        }
+        TextView txt = findViewById(R.id.txtProgreso);
+        txt.setText(texto);
     }
 
     // carga como estaba y guarda cada vez que se cambia

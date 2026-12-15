@@ -39,6 +39,7 @@ public class VestirActivity extends AppCompatActivity {
     // las fotos del armario y que prenda hay puesta en cada zona (-1 = nada)
     ImageView[] fotos = new ImageView[ropa.length];
     int[] puesta = {-1, -1, -1, -1, -1, -1};
+    boolean esNena = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,8 +76,17 @@ public class VestirActivity extends AppCompatActivity {
 
         ponerArmario();
 
-        btnNena.setOnClickListener(v -> elegir(true));
-        btnNen.setOnClickListener(v -> elegir(false));
+        // si se habia dejado a medias, se pone la ropa como estaba
+        cargarPartida();
+
+        btnNena.setOnClickListener(v -> {
+            elegir(true);
+            guardarPartida();
+        });
+        btnNen.setOnClickListener(v -> {
+            elegir(false);
+            guardarPartida();
+        });
 
         // guarda una imagen del cuerpo vestido
         findViewById(R.id.btnDesar).setOnClickListener(v -> {
@@ -132,15 +142,8 @@ public class VestirActivity extends AppCompatActivity {
         if (event.getAction() == DragEvent.ACTION_DROP) {
             int prenda = (int) event.getLocalState();
             if (ropa[prenda].vaEn(ZonaCuerpo.values()[zona])) {
-                // si ya habia otra prenda, vuelve al armario
-                if (puesta[zona] != -1) {
-                    fotos[puesta[zona]].setVisibility(View.VISIBLE);
-                }
-                zonas[zona].setImageResource(ropa[prenda].foto);
-                zonas[zona].setBackgroundResource(R.drawable.bg_pastilla);
-                puesta[zona] = prenda;
-                // la foto desaparece del armario porque ya esta puesta
-                fotos[prenda].setVisibility(View.INVISIBLE);
+                ponerPrenda(zona, prenda);
+                guardarPartida();
                 Sonidos.efecto(this, R.raw.sonido_bien);
             } else {
                 Sonidos.efecto(this, R.raw.sonido_mal);
@@ -151,6 +154,44 @@ public class VestirActivity extends AppCompatActivity {
         return true;
     }
 
+    // pone una prenda en una zona del cuerpo
+    private void ponerPrenda(int zona, int prenda) {
+        // si ya habia otra prenda, vuelve al armario
+        if (puesta[zona] != -1) {
+            fotos[puesta[zona]].setVisibility(View.VISIBLE);
+        }
+        zonas[zona].setImageResource(ropa[prenda].foto);
+        zonas[zona].setBackgroundResource(R.drawable.bg_pastilla);
+        puesta[zona] = prenda;
+        // la foto desaparece del armario porque ya esta puesta
+        fotos[prenda].setVisibility(View.INVISIBLE);
+    }
+
+    // guarda en una linea si es nena y que prenda hay en cada zona
+    // ej: "NENA;0,-1,-1,4,-1,7" (gorro en la cabeza, abrigo en el tronco y botas)
+    private void guardarPartida() {
+        String datos = esNena ? "NENA" : "NEN";
+        datos += ";";
+        for (int i = 0; i < puesta.length; i++) {
+            if (i > 0) datos += ",";
+            datos += puesta[i];
+        }
+        Archivos.guardarPartida(this, estacion, "VESTIR", datos);
+    }
+
+    // lee la linea guardada y vuelve a poner el cuerpo y la ropa
+    private void cargarPartida() {
+        String datos = Archivos.leerPartida(this, estacion, "VESTIR");
+        if (datos == null) return;
+        String[] partes = datos.split(";");
+        elegir(partes[0].equals("NENA"));
+        String[] prendas = partes[1].split(",");
+        for (int zona = 0; zona < prendas.length && zona < zonas.length; zona++) {
+            int prenda = Integer.parseInt(prendas[zona]);
+            if (prenda != -1) ponerPrenda(zona, prenda);
+        }
+    }
+
     // al quitarla del cuerpo vuelve a salir en el armario
     private void quitar(int zona) {
         if (puesta[zona] != -1) {
@@ -159,10 +200,12 @@ public class VestirActivity extends AppCompatActivity {
         }
         zonas[zona].setImageDrawable(null);
         zonas[zona].setBackgroundResource(R.drawable.bg_zona_vacia);
+        guardarPartida();
     }
 
     // la elegida se pone en gris oscuro (ni rosa ni azul)
     private void elegir(boolean nena) {
+        esNena = nena;
         if (nena) {
             imgCuerpo.setImageResource(R.drawable.cuerpo_nina);
             btnNena.setBackgroundResource(R.drawable.bg_boton_oscuro);
