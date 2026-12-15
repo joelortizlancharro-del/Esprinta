@@ -17,9 +17,10 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 
+// MOTXILLA: el nen mete en la mochila lo que se lleva en esta estacion
 public class MochilaActivity extends AppCompatActivity {
 
-    String estacion;
+    Estacion estacion;
     GridLayout dentro;
 
     // las 9 tarjetas y su foto, en el mismo orden
@@ -44,26 +45,17 @@ public class MochilaActivity extends AppCompatActivity {
             return insets;
         });
 
-        estacion = getIntent().getStringExtra("estacion");
+        estacion = Estacion.valueOf(getIntent().getStringExtra("estacion"));
         Cabecera.poner(this, estacion, getString(R.string.que_portes));
         dentro = findViewById(R.id.dentroMochila);
 
-        // lo que hay que meter segun la estacion
-        if (estacion.equals("PRIMAVERA")) {
-            correctas.add(R.id.tarjetaParaguas);
-            correctas.add(R.id.tarjetaImpermeable);
-        } else if (estacion.equals("ESTIU")) {
-            correctas.add(R.id.tarjetaGafas);
-            correctas.add(R.id.tarjetaCrema);
-            correctas.add(R.id.tarjetaGorra);
-        } else if (estacion.equals("TARDOR")) {
-            correctas.add(R.id.tarjetaParaguas);
-            correctas.add(R.id.tarjetaBotas);
-            correctas.add(R.id.tarjetaImpermeable);
-        } else {
-            correctas.add(R.id.tarjetaGuantes);
-            correctas.add(R.id.tarjetaBufanda);
-            correctas.add(R.id.tarjetaGorro);
+        // lo que hay que meter: en el xml cada tarjeta lleva en android:tag
+        // las estaciones en las que se usa (ej: "PRIMAVERA TARDOR")
+        for (int id : tarjetas) {
+            String tag = findViewById(id).getTag().toString();
+            if (tag.contains(estacion.name())) {
+                correctas.add(id);
+            }
         }
 
         for (int id : tarjetas) {
@@ -81,6 +73,7 @@ public class MochilaActivity extends AppCompatActivity {
         });
     }
 
+    // si es correcta la mete o la saca de la mochila, si no avisa del error
     private void tocar(View tarjeta) {
         int id = tarjeta.getId();
         if (correctas.contains(id)) {
@@ -98,7 +91,7 @@ public class MochilaActivity extends AppCompatActivity {
         } else {
             tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_mal);
             Sonidos.efecto(this, R.raw.sonido_mal);
-            Toast.makeText(this, getString(R.string.error_estacio, Cabecera.articulo(estacion)), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.error_estacio, estacion.articulo), Toast.LENGTH_SHORT).show();
             new Handler(Looper.getMainLooper()).postDelayed(() ->
                     tarjeta.setBackgroundResource(R.drawable.bg_tarjeta), 1200);
         }
@@ -123,6 +116,7 @@ public class MochilaActivity extends AppCompatActivity {
         }
     }
 
+    // busca la foto de una tarjeta (tarjetas y fotos van en el mismo orden)
     private int fotoDe(int idTarjeta) {
         for (int i = 0; i < tarjetas.length; i++) {
             if (tarjetas[i] == idTarjeta) return fotos[i];

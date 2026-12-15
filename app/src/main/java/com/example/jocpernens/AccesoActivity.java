@@ -10,6 +10,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// pantalla para entrar al panel del profe: hay que contestar 3 + 2
+// (un nen de 5 anys no lo sabe hacer solo, un adulto si)
 public class AccesoActivity extends AppCompatActivity {
 
     @Override
@@ -35,6 +37,7 @@ public class AccesoActivity extends AppCompatActivity {
         findViewById(R.id.btn6).setOnClickListener(v -> mal());
     }
 
+    // respuesta mal, no deja entrar
     private void mal() {
         Toast.makeText(this, R.string.no_correcte, Toast.LENGTH_SHORT).show();
     }

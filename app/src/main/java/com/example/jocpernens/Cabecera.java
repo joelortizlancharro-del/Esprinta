@@ -13,46 +13,19 @@ import androidx.appcompat.app.AppCompatActivity;
 // la cabecera es igual en todas las pantallas de juego, asi no repetimos el codigo
 public class Cabecera {
 
-    public static void poner(AppCompatActivity pantalla, String estacion, String titulo) {
-        int color, fondo, icono, nombre, musica;
-
-        if (estacion.equals("PRIMAVERA")) {
-            color = R.color.estacion_primavera;
-            fondo = R.color.fondo_primavera;
-            icono = R.drawable.ic_primavera;
-            nombre = R.string.primavera;
-            musica = R.raw.musica_primavera;
-        } else if (estacion.equals("ESTIU")) {
-            color = R.color.estacion_verano;
-            fondo = R.color.fondo_verano;
-            icono = R.drawable.ic_verano;
-            nombre = R.string.estiu;
-            musica = R.raw.musica_estiu;
-        } else if (estacion.equals("TARDOR")) {
-            color = R.color.estacion_otono;
-            fondo = R.color.fondo_otono;
-            icono = R.drawable.ic_otono;
-            nombre = R.string.tardor;
-            musica = R.raw.musica_tardor;
-        } else {
-            color = R.color.estacion_invierno;
-            fondo = R.color.fondo_invierno;
-            icono = R.drawable.ic_invierno;
-            nombre = R.string.hivern;
-            musica = R.raw.musica_hivern;
-        }
-
-        // los botones de volumen de la tablet suben la musica del juego
-        pantalla.setVolumeControlStream(AudioManager.STREAM_MUSIC);
-
-        pantalla.findViewById(R.id.cabecera).setBackgroundColor(pantalla.getColor(color));
-        pantalla.findViewById(R.id.main).setBackgroundColor(pantalla.getColor(fondo));
+    /**
+     * Pone la cabecera de una pantalla de juego: colores de la estacion,
+     * titulo y los botones de inicio, atras, ayuda, musica y altavoz.
+     */
+    public static void poner(AppCompatActivity pantalla, Estacion estacion, String titulo) {
+        pantalla.findViewById(R.id.cabecera).setBackgroundColor(pantalla.getColor(estacion.color));
+        pantalla.findViewById(R.id.main).setBackgroundColor(pantalla.getColor(estacion.fondo));
 
         ImageView imgEstacion = pantalla.findViewById(R.id.imgEstacion);
-        imgEstacion.setImageResource(icono);
-        imgEstacion.setBackgroundTintList(ColorStateList.valueOf(pantalla.getColor(color)));
+        imgEstacion.setImageResource(estacion.icono);
+        imgEstacion.setBackgroundTintList(ColorStateList.valueOf(pantalla.getColor(estacion.color)));
         TextView txtEstacion = pantalla.findViewById(R.id.txtEstacion);
-        txtEstacion.setText(nombre);
+        txtEstacion.setText(estacion.nombre);
         TextView txtTitulo = pantalla.findViewById(R.id.txtTitulo);
         txtTitulo.setText(titulo);
 
@@ -72,7 +45,7 @@ public class Cabecera {
         btnMusica.setOnClickListener(v -> {
             Sonidos.cambiarMusica(pantalla);
             if (Sonidos.musicaActiva(pantalla)) {
-                Sonidos.empezarFondo(pantalla, musica);
+                Sonidos.empezarFondo(pantalla, estacion.musica);
                 btnMusica.setAlpha(1f);
             } else {
                 Sonidos.pararFondo();
@@ -85,14 +58,6 @@ public class Cabecera {
                 Toast.makeText(pantalla, titulo, Toast.LENGTH_LONG).show());
     }
 
-    // la musica de fondo de cada estacion
-    public static int musica(String estacion) {
-        if (estacion.equals("PRIMAVERA")) return R.raw.musica_primavera;
-        if (estacion.equals("ESTIU")) return R.raw.musica_estiu;
-        if (estacion.equals("TARDOR")) return R.raw.musica_tardor;
-        return R.raw.musica_hivern;
-    }
-
     // ventana que explica como se juega
     public static void ayuda(AppCompatActivity pantalla) {
         new AlertDialog.Builder(pantalla)
@@ -100,13 +65,5 @@ public class Cabecera {
                 .setMessage(R.string.ayuda_texto)
                 .setPositiveButton(R.string.dacord, null)
                 .show();
-    }
-
-    // LA PRIMAVERA, L'ESTIU... para los titulos y los errores
-    public static String articulo(String estacion) {
-        if (estacion.equals("PRIMAVERA")) return "LA PRIMAVERA";
-        if (estacion.equals("ESTIU")) return "L'ESTIU";
-        if (estacion.equals("TARDOR")) return "LA TARDOR";
-        return "L'HIVERN";
     }
 }

@@ -70,6 +70,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaFlores"
+                android:tag="PRIMAVERA"
                 android:layout_width="@dimen/tarjeta_ancho"
                 android:layout_height="@dimen/tarjeta_alto"
                 android:layout_margin="6dp"
@@ -101,6 +102,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaHojasVerdes"
+                android:tag="ESTIU"
                 android:layout_width="@dimen/tarjeta_ancho"
                 android:layout_height="@dimen/tarjeta_alto"
                 android:layout_margin="6dp"
@@ -132,6 +134,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaHojasMarrones"
+                android:tag="TARDOR"
                 android:layout_width="@dimen/tarjeta_ancho"
                 android:layout_height="@dimen/tarjeta_alto"
                 android:layout_margin="6dp"
@@ -163,6 +166,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaNieve"
+                android:tag="HIVERN"
                 android:layout_width="@dimen/tarjeta_ancho"
                 android:layout_height="@dimen/tarjeta_alto"
                 android:layout_margin="6dp"

@@ -15,34 +15,38 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// VESTEIX EL COS: el nen arrastra la ropa del armario a su sitio del cuerpo.
+// se guarda la partida para seguir donde lo dejo
 public class VestirActivity extends AppCompatActivity {
 
-    String estacion;
+    Estacion estacion;
     ImageView imgCuerpo;
     TextView btnNena, btnNen;
 
-    // zonas del cuerpo: cabeza, ojos, cuello, tronco, manos, pies y piernas
-    ImageView[] zonas = new ImageView[7];
+    // las zonas del cuerpo, en el mismo orden que el enum ZonaCuerpo
+    ImageView[] zonas = new ImageView[ZonaCuerpo.values().length];
 
-    // la ropa del armario y a que zona va cada prenda
-    int[] ropa = {R.drawable.foto_gorro, R.drawable.foto_gorra, R.drawable.foto_gafas,
-            R.drawable.foto_bufanda, R.drawable.foto_abrigo, R.drawable.foto_impermeable,
-            R.drawable.foto_guantes, R.drawable.foto_botas, R.drawable.foto_sandalias,
-            R.drawable.roba_samarreta, R.drawable.roba_pantalons_curts,
-            R.drawable.roba_pantalons_llargs, R.drawable.roba_sabates};
-    int[] nombres = {R.string.obj_gorro, R.string.obj_gorra, R.string.obj_gafas,
-            R.string.obj_bufanda, R.string.obj_abrigo, R.string.obj_impermeable,
-            R.string.obj_guantes, R.string.obj_botas, R.string.obj_sandalias,
-            R.string.roba_samarreta, R.string.roba_pantalons_curts,
-            R.string.roba_pantalons_llargs, R.string.roba_sabates};
-    int[] zonaDeRopa = {0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 5};
-    // Varias prendas sirven para más de una estación; no hay una única combinación correcta.
-    String[] estacionesDeRopa = {"HIVERN", "PRIMAVERA,ESTIU", "PRIMAVERA,ESTIU", "HIVERN", "HIVERN",
-            "PRIMAVERA,TARDOR", "HIVERN", "PRIMAVERA,TARDOR,HIVERN", "ESTIU",
-            "PRIMAVERA,ESTIU,TARDOR", "ESTIU", "PRIMAVERA,TARDOR,HIVERN", "PRIMAVERA,TARDOR,HIVERN"};
+    // la ropa del armario: foto, nombre, zona del cuerpo y estaciones en las que se lleva.
+    // varias prendas sirven para mas de una estacion, no hay una unica combinacion correcta
+    Prenda[] ropa = {
+            new Prenda(R.drawable.foto_gorro, R.string.obj_gorro, ZonaCuerpo.CABEZA, "HIVERN"),
+            new Prenda(R.drawable.foto_gorra, R.string.obj_gorra, ZonaCuerpo.CABEZA, "PRIMAVERA ESTIU"),
+            new Prenda(R.drawable.foto_gafas, R.string.obj_gafas, ZonaCuerpo.OJOS, "PRIMAVERA ESTIU"),
+            new Prenda(R.drawable.foto_bufanda, R.string.obj_bufanda, ZonaCuerpo.CUELLO, "HIVERN"),
+            new Prenda(R.drawable.foto_abrigo, R.string.obj_abrigo, ZonaCuerpo.TRONCO, "HIVERN"),
+            new Prenda(R.drawable.foto_impermeable, R.string.obj_impermeable, ZonaCuerpo.TRONCO, "PRIMAVERA TARDOR"),
+            new Prenda(R.drawable.foto_guantes, R.string.obj_guantes, ZonaCuerpo.MANOS, "HIVERN"),
+            new Prenda(R.drawable.foto_botas, R.string.obj_botas, ZonaCuerpo.PIES, "PRIMAVERA TARDOR HIVERN"),
+            new Prenda(R.drawable.foto_sandalias, R.string.obj_sandalias, ZonaCuerpo.PIES, "ESTIU"),
+            new Prenda(R.drawable.roba_samarreta, R.string.roba_samarreta, ZonaCuerpo.TRONCO, "PRIMAVERA ESTIU TARDOR"),
+            new Prenda(R.drawable.roba_pantalons_curts, R.string.roba_pantalons_curts, ZonaCuerpo.PIERNAS, "ESTIU"),
+            new Prenda(R.drawable.roba_pantalons_llargs, R.string.roba_pantalons_llargs, ZonaCuerpo.PIERNAS, "PRIMAVERA TARDOR HIVERN"),
+            new Prenda(R.drawable.roba_sabates, R.string.roba_sabates, ZonaCuerpo.PIES, "PRIMAVERA TARDOR HIVERN")
+    };
     // las fotos del armario y que prenda hay puesta en cada zona (-1 = nada)
     ImageView[] fotos = new ImageView[ropa.length];
     int[] puesta = {-1, -1, -1, -1, -1, -1, -1};
+    boolean esNena = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +59,7 @@ public class VestirActivity extends AppCompatActivity {
             return insets;
         });
 
-        estacion = getIntent().getStringExtra("estacion");
+        estacion = Estacion.valueOf(getIntent().getStringExtra("estacion"));
         Cabecera.poner(this, estacion, getString(R.string.vesteix_cos));
 
         imgCuerpo = findViewById(R.id.imgCuerpo);
@@ -80,13 +84,23 @@ public class VestirActivity extends AppCompatActivity {
 
         ponerArmario();
 
-        btnNena.setOnClickListener(v -> elegir(true));
-        btnNen.setOnClickListener(v -> elegir(false));
+        // si se habia dejado a medias, se pone la ropa como estaba
+        cargarPartida();
+
+        btnNena.setOnClickListener(v -> {
+            elegir(true);
+            guardarPartida();
+        });
+        btnNen.setOnClickListener(v -> {
+            elegir(false);
+            guardarPartida();
+        });
 
         // guarda una imagen del cuerpo vestido
         findViewById(R.id.btnDesar).setOnClickListener(v -> {
+            // si hay ropa de otra estacion no deja guardar, la tiene que cambiar
             for (int prenda : puesta) {
-                if (prenda != -1 && !esDeEstacion(prenda)) {
+                if (prenda != -1 && !ropa[prenda].esDe(estacion)) {
                     Sonidos.efecto(this, R.raw.sonido_mal);
                     Toast.makeText(this, R.string.revisa_roba_estacio, Toast.LENGTH_LONG).show();
                     return;
@@ -104,10 +118,10 @@ public class VestirActivity extends AppCompatActivity {
     private void ponerArmario() {
         GridLayout izquierda = findViewById(R.id.armario);
         GridLayout derecha = findViewById(R.id.armario2);
-        izquierda.setColumnCount(2);
-        derecha.setColumnCount(2);
         int tam = (int) (115 * getResources().getDisplayMetrics().density);
         int margen = (int) (5 * getResources().getDisplayMetrics().density);
+        izquierda.setColumnCount(2);
+        derecha.setColumnCount(2);
 
         int visibles = 0;
         for (int i = 0; i < ropa.length; i++) {
@@ -115,8 +129,8 @@ public class VestirActivity extends AppCompatActivity {
             int prenda = i;
             ImageView foto = new ImageView(this);
             fotos[i] = foto;
-            foto.setImageResource(ropa[i]);
-            foto.setContentDescription(getString(nombres[i]));
+            foto.setImageResource(ropa[i].foto);
+            foto.setContentDescription(getString(ropa[i].nombre));
             foto.setScaleType(ImageView.ScaleType.CENTER_CROP);
             foto.setBackgroundResource(R.drawable.bg_foto);
             foto.setClipToOutline(true);
@@ -135,7 +149,7 @@ public class VestirActivity extends AppCompatActivity {
                 }
                 return false;
             });
-            // Repartimos las prendas para mantener las dos columnas de armarios equilibradas.
+            // las 4 primeras a la izquierda y el resto a la derecha
             if (visibles++ < 4) {
                 izquierda.addView(foto);
             } else {
@@ -144,40 +158,28 @@ public class VestirActivity extends AppCompatActivity {
         }
     }
 
+    // en cada armario salen las prendas de la estacion y algunas de otras para que pueda equivocarse
     private boolean mostrarEnEstacion(int prenda) {
-        // Cada armario incluye varias prendas adecuadas y otras de contraste.
-        if ("PRIMAVERA".equals(estacion)) return (esDeEstacion(prenda) && prenda != 2)
-                || prenda == 3 || prenda == 4;
-        if ("ESTIU".equals(estacion)) return esDeEstacion(prenda) || prenda == 0 || prenda == 4 || prenda == 11;
-        if ("TARDOR".equals(estacion)) return esDeEstacion(prenda) || prenda == 0 || prenda == 8 || prenda == 10;
-        if ("HIVERN".equals(estacion)) return prenda == 0 || prenda == 3 || prenda == 4 || prenda == 6
-                || prenda == 7 || prenda == 11 || prenda == 8 || prenda == 10;
-        return false;
-    }
-
-    private boolean esDeEstacion(int prenda) {
-        return estacion != null && estacionesDeRopa[prenda].contains(estacion);
+        if (estacion == Estacion.PRIMAVERA) return (ropa[prenda].esDe(estacion) && prenda != 2) || prenda == 3 || prenda == 4;
+        if (estacion == Estacion.ESTIU) return ropa[prenda].esDe(estacion) || prenda == 0 || prenda == 4 || prenda == 11;
+        if (estacion == Estacion.TARDOR) return ropa[prenda].esDe(estacion) || prenda == 0 || prenda == 8 || prenda == 10;
+        return prenda == 0 || prenda == 3 || prenda == 4 || prenda == 6 || prenda == 7 || prenda == 8 || prenda == 10 || prenda == 11;
     }
 
     // cuando sueltan una prenda encima de una zona
     private boolean soltar(int zona, DragEvent event) {
         if (event.getAction() == DragEvent.ACTION_DROP) {
             int prenda = (int) event.getLocalState();
-            if (zonaDeRopa[prenda] == zona) {
-                // si ya habia otra prenda, vuelve al armario
-                if (puesta[zona] != -1) {
-                    fotos[puesta[zona]].setVisibility(View.VISIBLE);
-                }
-                zonas[zona].setImageResource(ropa[prenda]);
-                boolean correcta = esDeEstacion(prenda);
-                zonas[zona].setBackgroundResource(correcta ? R.drawable.bg_tarjeta_bien : R.drawable.bg_tarjeta_mal);
-                puesta[zona] = prenda;
-                // la foto desaparece del armario porque ya esta puesta
-                fotos[prenda].setVisibility(View.INVISIBLE);
-                Sonidos.efecto(this, correcta ? R.raw.sonido_bien : R.raw.sonido_mal);
-                if (!correcta) {
+            if (ropa[prenda].vaEn(ZonaCuerpo.values()[zona])) {
+                ponerPrenda(zona, prenda);
+                guardarPartida();
+                if (ropa[prenda].esDe(estacion)) {
+                    Sonidos.efecto(this, R.raw.sonido_bien);
+                } else {
+                    // se puede poner, pero avisa que es de otra estacion
+                    Sonidos.efecto(this, R.raw.sonido_mal);
                     Toast.makeText(this, getString(R.string.pista_roba_estacio,
-                            getString(nombres[prenda]).toUpperCase()), Toast.LENGTH_LONG).show();
+                            getString(ropa[prenda].nombre).toUpperCase()), Toast.LENGTH_LONG).show();
                 }
             } else {
                 Sonidos.efecto(this, R.raw.sonido_mal);
@@ -188,6 +190,50 @@ public class VestirActivity extends AppCompatActivity {
         return true;
     }
 
+    // pone una prenda en una zona del cuerpo
+    private void ponerPrenda(int zona, int prenda) {
+        // si ya habia otra prenda, vuelve al armario
+        if (puesta[zona] != -1) {
+            fotos[puesta[zona]].setVisibility(View.VISIBLE);
+        }
+        zonas[zona].setImageResource(ropa[prenda].foto);
+        // borde verde si es de la estacion y rojo si no
+        if (ropa[prenda].esDe(estacion)) {
+            zonas[zona].setBackgroundResource(R.drawable.bg_tarjeta_bien);
+        } else {
+            zonas[zona].setBackgroundResource(R.drawable.bg_tarjeta_mal);
+        }
+        puesta[zona] = prenda;
+        // la foto desaparece del armario porque ya esta puesta
+        fotos[prenda].setVisibility(View.INVISIBLE);
+    }
+
+    // guarda en una linea si es nena y que prenda hay en cada zona
+    // ej: "NENA;0,-1,-1,4,-1,7" (gorro en la cabeza, abrigo en el tronco y botas)
+    private void guardarPartida() {
+        String datos = esNena ? "NENA" : "NEN";
+        datos += ";";
+        for (int i = 0; i < puesta.length; i++) {
+            if (i > 0) datos += ",";
+            datos += puesta[i];
+        }
+        Archivos.guardarPartida(this, estacion, "VESTIR", datos);
+    }
+
+    // lee la linea guardada y vuelve a poner el cuerpo y la ropa
+    private void cargarPartida() {
+        String datos = Archivos.leerPartida(this, estacion, "VESTIR");
+        if (datos == null) return;
+        String[] partes = datos.split(";");
+        elegir(partes[0].equals("NENA"));
+        String[] prendas = partes[1].split(",");
+        for (int zona = 0; zona < prendas.length && zona < zonas.length; zona++) {
+            int prenda = Integer.parseInt(prendas[zona]);
+            // si la prenda no sale en el armario de esta estacion no se pone
+            if (prenda != -1 && fotos[prenda] != null) ponerPrenda(zona, prenda);
+        }
+    }
+
     // al quitarla del cuerpo vuelve a salir en el armario
     private void quitar(int zona) {
         if (puesta[zona] != -1) {
@@ -196,10 +242,12 @@ public class VestirActivity extends AppCompatActivity {
         }
         zonas[zona].setImageDrawable(null);
         zonas[zona].setBackgroundResource(R.drawable.bg_zona_vacia);
+        guardarPartida();
     }
 
     // la elegida se pone en gris oscuro (ni rosa ni azul)
     private void elegir(boolean nena) {
+        esNena = nena;
         if (nena) {
             imgCuerpo.setImageResource(R.drawable.cuerpo_nina);
             btnNena.setBackgroundResource(R.drawable.bg_boton_oscuro);

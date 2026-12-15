@@ -202,6 +202,37 @@
                 android:layout_marginTop="6dp"
                 android:max="10"
                 android:progress="7" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="sans-serif-black"
+                android:text="@string/progres"
+                android:textColor="@color/texto_oscuro"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txtProgreso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/texto_oscuro"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/btnBorrarProgreso"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_pastilla"
+                android:backgroundTint="@color/rojo_error"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center"
+                android:text="@string/esborrar_progres"
+                android:textColor="@color/blanco"
+                android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

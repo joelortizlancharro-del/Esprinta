@@ -107,4 +107,11 @@
     <string name="activitats">ACTIVITATS</string>
     <string name="dibuixos_desats">DIBUIXOS DESATS</string>
     <string name="volum">VOLUM</string>
+    <string name="progres">PROGRÉS</string>
+    <string name="progres_estacio">%1$s: %2$d de 5</string>
+    <string name="esborrar_progres">ESBORRAR PROGRÉS</string>
+    <string name="esborrar_pregunta">Segur que vols esborrar el progrés de totes les estacions? Els dibuixos no s\'esborren.</string>
+    <string name="si_esborrar">SÍ, ESBORRAR</string>
+    <string name="cancelar">CANCEL·LAR</string>
+    <string name="progres_esborrat">PROGRÉS ESBORRAT</string>
 </resources>

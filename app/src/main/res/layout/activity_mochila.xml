@@ -70,6 +70,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaParaguas"
+                android:tag="PRIMAVERA TARDOR"
                 android:layout_width="110dp"
                 android:layout_height="124dp"
                 android:layout_margin="6dp"
@@ -101,6 +102,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaImpermeable"
+                android:tag="PRIMAVERA TARDOR"
                 android:layout_width="110dp"
                 android:layout_height="124dp"
                 android:layout_margin="6dp"
@@ -132,6 +134,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaGafas"
+                android:tag="ESTIU"
                 android:layout_width="110dp"
                 android:layout_height="124dp"
                 android:layout_margin="6dp"
@@ -163,6 +166,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaCrema"
+                android:tag="ESTIU"
                 android:layout_width="110dp"
                 android:layout_height="124dp"
                 android:layout_margin="6dp"
@@ -194,6 +198,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaGorra"
+                android:tag="ESTIU"
                 android:layout_width="110dp"
                 android:layout_height="124dp"
                 android:layout_margin="6dp"
@@ -225,6 +230,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaBotas"
+                android:tag="TARDOR"
                 android:layout_width="110dp"
                 android:layout_height="124dp"
                 android:layout_margin="6dp"
@@ -256,6 +262,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaGuantes"
+                android:tag="HIVERN"
                 android:layout_width="110dp"
                 android:layout_height="124dp"
                 android:layout_margin="6dp"
@@ -287,6 +294,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaBufanda"
+                android:tag="HIVERN"
                 android:layout_width="110dp"
                 android:layout_height="124dp"
                 android:layout_margin="6dp"
@@ -318,6 +326,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaGorro"
+                android:tag="HIVERN"
                 android:layout_width="110dp"
                 android:layout_height="124dp"
                 android:layout_margin="6dp"
