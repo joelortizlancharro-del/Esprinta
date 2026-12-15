@@ -17,8 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class RelacionarActivity extends AppCompatActivity {
 
-    String estacion;
-    int tarjetaCorrecta;
+    Estacion estacion;
     boolean acertado = false;
 
     @Override
@@ -32,27 +31,15 @@ public class RelacionarActivity extends AppCompatActivity {
             return insets;
         });
 
-        estacion = getIntent().getStringExtra("estacion");
-        Cabecera.poner(this, estacion, getString(R.string.on_es, Cabecera.articulo(estacion)));
+        estacion = Estacion.valueOf(getIntent().getStringExtra("estacion"));
+        Cabecera.poner(this, estacion, getString(R.string.on_es, estacion.articulo));
 
         // el simbolo grande y el paisaje que toca
         ImageView simbolo = findViewById(R.id.imgSimbolo);
-        if (estacion.equals("PRIMAVERA")) {
-            simbolo.setImageResource(R.drawable.ic_primavera);
-            simbolo.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.estacion_primavera)));
-            tarjetaCorrecta = R.id.tarjetaJardin;
-        } else if (estacion.equals("ESTIU")) {
-            simbolo.setImageResource(R.drawable.ic_verano);
-            simbolo.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.estacion_verano)));
-            tarjetaCorrecta = R.id.tarjetaPlaya;
-        } else if (estacion.equals("TARDOR")) {
-            tarjetaCorrecta = R.id.tarjetaBosque;
-        } else {
-            simbolo.setImageResource(R.drawable.ic_invierno);
-            simbolo.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.estacion_invierno)));
-            tarjetaCorrecta = R.id.tarjetaMontana;
-        }
+        simbolo.setImageResource(estacion.icono);
+        simbolo.setBackgroundTintList(ColorStateList.valueOf(getColor(estacion.color)));
 
+        // cada tarjeta lleva en el xml (android:tag) la estacion a la que pertenece
         findViewById(R.id.tarjetaPlaya).setOnClickListener(v -> tocar(v));
         findViewById(R.id.tarjetaJardin).setOnClickListener(v -> tocar(v));
         findViewById(R.id.tarjetaBosque).setOnClickListener(v -> tocar(v));
@@ -70,7 +57,7 @@ public class RelacionarActivity extends AppCompatActivity {
     }
 
     private void tocar(View tarjeta) {
-        if (tarjeta.getId() == tarjetaCorrecta) {
+        if (tarjeta.getTag().equals(estacion.name())) {
             // si ya estaba puesta la quita, asi se puede corregir
             acertado = !acertado;
             if (acertado) {
@@ -83,7 +70,7 @@ public class RelacionarActivity extends AppCompatActivity {
         } else {
             tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_mal);
             Sonidos.efecto(this, R.raw.sonido_mal);
-            Toast.makeText(this, getString(R.string.error_estacio, Cabecera.articulo(estacion)), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.error_estacio, estacion.articulo), Toast.LENGTH_SHORT).show();
             // al segundo vuelve a estar normal
             new Handler(Looper.getMainLooper()).postDelayed(() ->
                     tarjeta.setBackgroundResource(R.drawable.bg_tarjeta), 1200);

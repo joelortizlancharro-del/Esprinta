@@ -45,8 +45,8 @@ public class Archivos {
     }
 
     // apunta que una actividad de una estacion esta hecha (ej: ESTIU-MOCHILA)
-    public static void marcarHecha(Context c, String estacion, String actividad) {
-        String linea = estacion + "-" + actividad;
+    public static void marcarHecha(Context c, Estacion estacion, String actividad) {
+        String linea = estacion.name() + "-" + actividad;
         if (leerProgreso(c).contains(linea)) return;
         try {
             FileOutputStream fos = c.openFileOutput(PROGRESO, Context.MODE_APPEND);
@@ -57,8 +57,8 @@ public class Archivos {
         }
     }
 
-    public static boolean estaHecha(Context c, String estacion, String actividad) {
-        return leerProgreso(c).contains(estacion + "-" + actividad);
+    public static boolean estaHecha(Context c, Estacion estacion, String actividad) {
+        return leerProgreso(c).contains(estacion.name() + "-" + actividad);
     }
 
     static ArrayList<String> leerProgreso(Context c) {

@@ -17,9 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class ArbolActivity extends AppCompatActivity {
 
-    String estacion;
-    int tarjetaCorrecta;
-    int fotoCorrecta;
+    Estacion estacion;
     boolean decorado = false;
     LinearLayout decoracion;
 
@@ -34,25 +32,11 @@ public class ArbolActivity extends AppCompatActivity {
             return insets;
         });
 
-        estacion = getIntent().getStringExtra("estacion");
+        estacion = Estacion.valueOf(getIntent().getStringExtra("estacion"));
         Cabecera.poner(this, estacion, getString(R.string.decora_arbre));
         decoracion = findViewById(R.id.decoracionArbol);
 
-        // primavera flores, verano hojas verdes, otoño hojas marrones, invierno nieve
-        if (estacion.equals("PRIMAVERA")) {
-            tarjetaCorrecta = R.id.tarjetaFlores;
-            fotoCorrecta = R.drawable.foto_flores;
-        } else if (estacion.equals("ESTIU")) {
-            tarjetaCorrecta = R.id.tarjetaHojasVerdes;
-            fotoCorrecta = R.drawable.foto_hojas_verdes;
-        } else if (estacion.equals("TARDOR")) {
-            tarjetaCorrecta = R.id.tarjetaHojasMarrones;
-            fotoCorrecta = R.drawable.foto_hojas_marrones;
-        } else {
-            tarjetaCorrecta = R.id.tarjetaNieve;
-            fotoCorrecta = R.drawable.foto_nieve;
-        }
-
+        // cada tarjeta lleva en el xml (android:tag) la estacion a la que pertenece
         findViewById(R.id.tarjetaFlores).setOnClickListener(v -> tocar(v));
         findViewById(R.id.tarjetaHojasVerdes).setOnClickListener(v -> tocar(v));
         findViewById(R.id.tarjetaHojasMarrones).setOnClickListener(v -> tocar(v));
@@ -70,7 +54,7 @@ public class ArbolActivity extends AppCompatActivity {
     }
 
     private void tocar(View tarjeta) {
-        if (tarjeta.getId() == tarjetaCorrecta) {
+        if (tarjeta.getTag().equals(estacion.name())) {
             decorado = !decorado;
             if (decorado) {
                 tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_bien);
@@ -84,7 +68,7 @@ public class ArbolActivity extends AppCompatActivity {
         } else {
             tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_mal);
             Sonidos.efecto(this, R.raw.sonido_mal);
-            Toast.makeText(this, getString(R.string.error_estacio, Cabecera.articulo(estacion)), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.error_estacio, estacion.articulo), Toast.LENGTH_SHORT).show();
             new Handler(Looper.getMainLooper()).postDelayed(() ->
                     tarjeta.setBackgroundResource(R.drawable.bg_tarjeta), 1200);
         }
@@ -98,7 +82,7 @@ public class ArbolActivity extends AppCompatActivity {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(tam, tam);
             params.setMargins(4, 4, 4, 4);
             img.setLayoutParams(params);
-            img.setImageResource(fotoCorrecta);
+            img.setImageResource(estacion.fotoArbol);
             img.setScaleType(ImageView.ScaleType.CENTER_CROP);
             img.setBackgroundResource(R.drawable.bg_circulo);
             img.setClipToOutline(true);

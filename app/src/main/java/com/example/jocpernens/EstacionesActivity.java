@@ -35,10 +35,10 @@ public class EstacionesActivity extends AppCompatActivity {
         findViewById(R.id.btnInicio).setOnClickListener(v -> finish());
 
         // cada tarjeta abre el menu con su estacion
-        findViewById(R.id.cardPrimavera).setOnClickListener(v -> abrirMenu("PRIMAVERA"));
-        findViewById(R.id.cardVerano).setOnClickListener(v -> abrirMenu("ESTIU"));
-        findViewById(R.id.cardOtono).setOnClickListener(v -> abrirMenu("TARDOR"));
-        findViewById(R.id.cardInvierno).setOnClickListener(v -> abrirMenu("HIVERN"));
+        findViewById(R.id.cardPrimavera).setOnClickListener(v -> abrirMenu(Estacion.PRIMAVERA));
+        findViewById(R.id.cardVerano).setOnClickListener(v -> abrirMenu(Estacion.ESTIU));
+        findViewById(R.id.cardOtono).setOnClickListener(v -> abrirMenu(Estacion.TARDOR));
+        findViewById(R.id.cardInvierno).setOnClickListener(v -> abrirMenu(Estacion.HIVERN));
     }
 
     // se mira cada vez que se vuelve a la pantalla por si el profe ha cambiado algo
@@ -47,10 +47,10 @@ public class EstacionesActivity extends AppCompatActivity {
         super.onResume();
         Sonidos.pararFondo();
         SharedPreferences config = getSharedPreferences("config", MODE_PRIVATE);
-        mostrar(R.id.cardPrimavera, config.getBoolean("PRIMAVERA", true));
-        mostrar(R.id.cardVerano, config.getBoolean("ESTIU", true));
-        mostrar(R.id.cardOtono, config.getBoolean("TARDOR", true));
-        mostrar(R.id.cardInvierno, config.getBoolean("HIVERN", true));
+        mostrar(R.id.cardPrimavera, config.getBoolean(Estacion.PRIMAVERA.name(), true));
+        mostrar(R.id.cardVerano, config.getBoolean(Estacion.ESTIU.name(), true));
+        mostrar(R.id.cardOtono, config.getBoolean(Estacion.TARDOR.name(), true));
+        mostrar(R.id.cardInvierno, config.getBoolean(Estacion.HIVERN.name(), true));
     }
 
     private void mostrar(int id, boolean activa) {
@@ -61,9 +61,9 @@ public class EstacionesActivity extends AppCompatActivity {
         }
     }
 
-    private void abrirMenu(String estacion) {
+    private void abrirMenu(Estacion estacion) {
         Intent intent = new Intent(this, MenuActivity.class);
-        intent.putExtra("estacion", estacion);
+        intent.putExtra("estacion", estacion.name());
         startActivity(intent);
     }
 }

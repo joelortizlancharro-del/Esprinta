@@ -61,6 +61,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaPlaya"
+                android:tag="ESTIU"
                 android:layout_width="150dp"
                 android:layout_height="150dp"
                 android:layout_margin="6dp"
@@ -92,6 +93,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaJardin"
+                android:tag="PRIMAVERA"
                 android:layout_width="150dp"
                 android:layout_height="150dp"
                 android:layout_margin="6dp"
@@ -123,6 +125,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaBosque"
+                android:tag="TARDOR"
                 android:layout_width="150dp"
                 android:layout_height="150dp"
                 android:layout_margin="6dp"
@@ -154,6 +157,7 @@
 
             <LinearLayout
                 android:id="@+id/tarjetaMontana"
+                android:tag="HIVERN"
                 android:layout_width="150dp"
                 android:layout_height="150dp"
                 android:layout_margin="6dp"

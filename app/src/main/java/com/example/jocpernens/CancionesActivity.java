@@ -15,7 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class CancionesActivity extends AppCompatActivity {
 
-    String estacion;
+    Estacion estacion;
     TextView[] canciones = new TextView[3];
     int[] sonidos;
     int colorEstacion;
@@ -32,7 +32,7 @@ public class CancionesActivity extends AppCompatActivity {
             return insets;
         });
 
-        estacion = getIntent().getStringExtra("estacion");
+        estacion = Estacion.valueOf(getIntent().getStringExtra("estacion"));
         Cabecera.poner(this, estacion, getString(R.string.escolta_dibuixa));
 
         canciones[0] = findViewById(R.id.btnCancion1);
@@ -40,24 +40,9 @@ public class CancionesActivity extends AppCompatActivity {
         canciones[2] = findViewById(R.id.btnCancion3);
 
         // las canciones cambian segun la estacion
-        String[] titulos;
-        if (estacion.equals("PRIMAVERA")) {
-            titulos = new String[]{"LA PRIMAVERA JA ÉS AQUÍ", "FLORS I PAPALLONES", "PLOU I FA SOL"};
-            sonidos = new int[]{R.raw.cancion_primavera_1, R.raw.cancion_primavera_2, R.raw.cancion_primavera_3};
-            colorEstacion = R.color.estacion_primavera;
-        } else if (estacion.equals("ESTIU")) {
-            titulos = new String[]{"CANÇÓ DEL SOL", "A LA PLATJA", "GELATS I MAR"};
-            sonidos = new int[]{R.raw.cancion_estiu_1, R.raw.cancion_estiu_2, R.raw.cancion_estiu_3};
-            colorEstacion = R.color.estacion_verano;
-        } else if (estacion.equals("TARDOR")) {
-            titulos = new String[]{"LA CASTANYERA", "FULLES QUE CAUEN", "BOLETS AL BOSC"};
-            sonidos = new int[]{R.raw.cancion_tardor_1, R.raw.cancion_tardor_2, R.raw.cancion_tardor_3};
-            colorEstacion = R.color.estacion_otono;
-        } else {
-            titulos = new String[]{"NEU, NEU", "FA FRED", "EL NINOT DE NEU"};
-            sonidos = new int[]{R.raw.cancion_hivern_1, R.raw.cancion_hivern_2, R.raw.cancion_hivern_3};
-            colorEstacion = R.color.estacion_invierno;
-        }
+        String[] titulos = estacion.titulosCanciones;
+        sonidos = estacion.canciones;
+        colorEstacion = estacion.color;
 
         for (int i = 0; i < 3; i++) {
             canciones[i].setText(titulos[i]);
