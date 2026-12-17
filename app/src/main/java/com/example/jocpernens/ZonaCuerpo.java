@@ -6,5 +6,5 @@ package com.example.jocpernens;
  * En el UML es el enum ZonaCos.
  */
 public enum ZonaCuerpo {
-    CABEZA, OJOS, CUELLO, TRONCO, MANOS, PIES
+    CABEZA, OJOS, CUELLO, TRONCO, MANOS, PIES, PIERNAS
 }
